@@ -1,0 +1,511 @@
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --secondary: #64748b;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --background: #f4f7fb;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: rgba(15, 23, 42, 0.08);
+    --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.06);
+    --shadow-elevated: 0 24px 50px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: clip;
+}
+
+body {
+    font-family: Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.05), transparent 30%),
+        linear-gradient(180deg, #f8fafc 0%, #f4f7fb 100%);
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.btn-premium,
+.pro-btn {
+    min-height: 44px;
+}
+
+/* Premium Card Style */
+.premium-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.25s ease;
+}
+
+.premium-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+    border-color: rgba(37, 99, 235, 0.12);
+}
+
+/* Buttons */
+.btn-premium {
+    background: linear-gradient(135deg, var(--primary), #3b82f6);
+    color: white;
+    padding: 0.8rem 1.4rem;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    box-shadow: 0 12px 20px rgba(37, 99, 235, 0.18);
+}
+
+.btn-premium:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 24px rgba(37, 99, 235, 0.2);
+    filter: brightness(1.02);
+}
+
+/* Form Controls */
+.form-input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    background-color: #f8fafc;
+    color: var(--text-main);
+}
+
+.form-input:focus {
+    border-color: rgba(37, 99, 235, 0.45);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+    outline: none;
+}
+
+/* Nav */
+.glass-nav {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* Gradients */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), #3b82f6, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Pro Design Classes */
+.pro-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); /* very light shadow */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.pro-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+}
+
+.pro-card.selected {
+    border: 2px solid var(--primary); /* Solid blue border */
+    background-color: #f0fdf4; /* Very subtle tint, or keep #f8fafc */
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 233, 0.15);
+}
+
+.pro-btn {
+    background: var(--primary); /* Blue color */
+    color: #ffffff;
+    padding: 0.875rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 233, 0.2);
+}
+
+.pro-btn:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 233, 0.3);
+}
+
+/* Nav Bar overriding simple */
+.pro-nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+}
+
+/* Checkmark Pro */
+.pro-check {
+    width: 24px;
+    height: 24px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 2px 4px rgba(37, 99, 233, 0.3);
+}
+
+.pro-card.selected .pro-check {
+    display: flex;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.6);
+}
+
+/* Shared responsive foundations. Admin pages use the md:ml-72 shell utility. */
+@media (max-width: 767px) {
+    body {
+        min-width: 320px;
+        overflow-x: clip;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+        max-width: 100%;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .glass-nav .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .glass-nav .h-20 {
+        height: 4.25rem;
+    }
+
+    .glass-nav .text-3xl {
+        font-size: 1.5rem;
+    }
+
+    .glass-nav .w-12,
+    .glass-nav .h-12 {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .hero-bg {
+        min-height: 0;
+    }
+
+    .hero-bg h1 {
+        font-size: clamp(2.25rem, 11vw, 3.5rem);
+        line-height: 1.08;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-bg p {
+        font-size: 1rem;
+        line-height: 1.65;
+        margin-bottom: 2rem;
+    }
+
+    .hero-bg .inline-flex {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    footer {
+        padding-top: 2.5rem;
+        padding-bottom: 2rem;
+    }
+
+    footer .text-3xl {
+        font-size: 1.5rem;
+    }
+
+    footer .text-lg {
+        font-size: 0.95rem;
+    }
+
+    footer .border-t {
+        text-align: center;
+    }
+
+    footer .border-t > div {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem 1.25rem;
+    }
+
+    .premium-card,
+    .pro-card {
+        border-radius: 14px;
+    }
+
+    .pro-nav {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+
+    /* Keep both nav styles fixed at the top on mobile while scrolling */
+    .glass-nav,
+    .pro-nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 100 !important;
+    }
+
+    /* Since fixed elements are removed from flow, push the first sibling
+       down so content isn't hidden behind the nav bar (~68px). */
+    body > nav.glass-nav + *,
+    body > nav.pro-nav + * {
+        margin-top: 4.25rem !important;
+    }
+
+    /* Keep the fixed admin navigation from taking space on top of content. */
+    main[class*="md:ml-72"] {
+        margin-left: 0 !important;
+        width: 100%;
+        min-width: 0;
+        min-height: 100dvh;
+        padding: 1rem !important;
+        padding-top: calc(68px + 1rem) !important;
+    }
+
+    main[class*="md:ml-72"] > header:not(.hidden) {
+        margin-bottom: 1.25rem;
+    }
+
+    main[class*="md:ml-72"] h2 {
+        font-size: 1.5rem;
+        line-height: 1.25;
+    }
+
+    main[class*="md:ml-72"] h3 {
+        font-size: 1.15rem;
+    }
+
+    main[class*="md:ml-72"] .premium-card {
+        overflow: visible;
+    }
+
+    main[class*="md:ml-72"] .premium-card .overflow-x-auto {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Allow horizontal scroll inside admin table containers */
+    main[class*="md:ml-72"] {
+        overflow-x: auto;
+    }
+
+    main[class*="md:ml-72"] .overflow-x-auto {
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    main[class*="md:ml-72"] .overflow-x-auto > table {
+        min-width: 640px;
+    }
+
+    /* Admin pages without the scrolling shell still need room below the mobile header. */
+    body > main[class*="md:ml-72"] {
+        min-height: calc(100dvh - 68px);
+    }
+
+    /* Prevent long page titles and action bars from forcing horizontal scrolling. */
+    main[class*="md:ml-72"] h1,
+    main[class*="md:ml-72"] h2,
+    main[class*="md:ml-72"] h3 {
+        overflow-wrap: anywhere;
+    }
+
+    main[class*="md:ml-72"] > header,
+    main[class*="md:ml-72"] .flex.items-center.justify-between {
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    /* Compact two-column utility groups on narrow phones. */
+    .grid.grid-cols-2:not(.keep-mobile-grid) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    /* Cards and modal content should use the full phone width, not desktop padding. */
+    main[class*="md:ml-72"] .p-8,
+    main[class*="md:ml-72"] .px-8 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    main[class*="md:ml-72"] .p-8 {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+    }
+
+    .modal-backdrop .p-8 {
+        padding: 1.25rem !important;
+    }
+
+    .modal-backdrop {
+        align-items: flex-start !important;
+        overflow-y: auto;
+        padding: 1rem;
+    }
+
+    .modal-backdrop > div {
+        width: 100% !important;
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+        padding: 1.25rem !important;
+    }
+
+    .modal-backdrop .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-backdrop form > .flex.gap-3 {
+        flex-direction: column;
+    }
+
+    .modal-backdrop form > .flex.gap-3 > * {
+        width: 100%;
+    }
+
+    .btn-premium,
+    .pro-btn {
+        width: 100%;
+    }
+
+    /* Keep table data usable: scroll the table, never the entire page. */
+    .overflow-x-auto {
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        font-size: 0.8125rem;
+    }
+
+    /* Stack common result and candidate headers instead of squeezing them side by side. */
+    .candidate-info-mobile,
+    .position-section .flex.items-center.justify-between {
+        align-items: flex-start !important;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .position-section .text-right {
+        width: 100%;
+        margin-left: 0 !important;
+        text-align: left;
+    }
+
+    .toast,
+    [class*="fixed"][class*="bottom-6"][class*="right-6"] {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        width: auto;
+    }
+
+    .user-status-badge,
+    .audit-action-cell,
+    .audit-action-badge {
+        white-space: nowrap !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+    }
+
+    .audit-action-badge {
+        display: inline-flex;
+        width: max-content;
+        min-width: 7rem;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

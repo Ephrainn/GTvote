@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" font-family="Segoe UI, Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="720" fill="#f8fafc" rx="14"/>
+
+  <!-- Title -->
+  <rect x="20" y="16" width="860" height="44" rx="8" fill="#1e293b"/>
+  <text x="450" y="44" text-anchor="middle" fill="white" font-size="18" font-weight="bold">GTvote — System Data Flow</text>
+
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- ── VOTER column (left) ── -->
+  <text x="145" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">VOTER</text>
+
+  <!-- Register -->
+  <rect x="50" y="100" width="190" height="44" rx="8" fill="#3b82f6"/>
+  <text x="145" y="118" text-anchor="middle" fill="white" font-size="13" font-weight="bold">1. Register</text>
+  <text x="145" y="134" text-anchor="middle" fill="#bfdbfe" font-size="11">username · faculty · phone</text>
+
+  <!-- arrow down -->
+  <line x1="145" y1="144" x2="145" y2="164" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="155" y="157" font-size="10" fill="#64748b">pending approval</text>
+
+  <!-- Login -->
+  <rect x="50" y="165" width="190" height="44" rx="8" fill="#3b82f6"/>
+  <text x="145" y="183" text-anchor="middle" fill="white" font-size="13" font-weight="bold">2. Login</text>
+  <text x="145" y="199" text-anchor="middle" fill="#bfdbfe" font-size="11">username + password</text>
+
+  <!-- arrow down -->
+  <line x1="145" y1="209" x2="145" y2="229" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="155" y="222" font-size="10" fill="#64748b">session started</text>
+
+  <!-- Vote -->
+  <rect x="50" y="230" width="190" height="44" rx="8" fill="#3b82f6"/>
+  <text x="145" y="248" text-anchor="middle" fill="white" font-size="13" font-weight="bold">3. Cast Vote</text>
+  <text x="145" y="264" text-anchor="middle" fill="#bfdbfe" font-size="11">one vote per position</text>
+
+  <!-- arrow down -->
+  <line x1="145" y1="274" x2="145" y2="294" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- See Results -->
+  <rect x="50" y="295" width="190" height="44" rx="8" fill="#3b82f6"/>
+  <text x="145" y="313" text-anchor="middle" fill="white" font-size="13" font-weight="bold">4. See Results</text>
+  <text x="145" y="329" text-anchor="middle" fill="#bfdbfe" font-size="11">live · refreshes every 30s</text>
+
+
+  <!-- ── DATABASE column (center) ── -->
+  <text x="450" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">DATABASE</text>
+
+  <!-- users -->
+  <rect x="355" y="100" width="190" height="44" rx="8" fill="#10b981"/>
+  <text x="450" y="118" text-anchor="middle" fill="white" font-size="13" font-weight="bold">users</text>
+  <text x="450" y="134" text-anchor="middle" fill="#d1fae5" font-size="11">username · password · is_approved</text>
+
+  <!-- elections -->
+  <rect x="355" y="195" width="190" height="44" rx="8" fill="#10b981"/>
+  <text x="450" y="213" text-anchor="middle" fill="white" font-size="13" font-weight="bold">elections</text>
+  <text x="450" y="229" text-anchor="middle" fill="#d1fae5" font-size="11">title · start_date · end_date</text>
+
+  <!-- positions -->
+  <rect x="355" y="255" width="190" height="44" rx="8" fill="#10b981"/>
+  <text x="450" y="273" text-anchor="middle" fill="white" font-size="13" font-weight="bold">positions</text>
+  <text x="450" y="289" text-anchor="middle" fill="#d1fae5" font-size="11">title · election_id · order</text>
+
+  <!-- candidates -->
+  <rect x="355" y="315" width="190" height="44" rx="8" fill="#10b981"/>
+  <text x="450" y="333" text-anchor="middle" fill="white" font-size="13" font-weight="bold">candidates</text>
+  <text x="450" y="349" text-anchor="middle" fill="#d1fae5" font-size="11">name · image · position_id</text>
+
+  <!-- votes -->
+  <rect x="355" y="375" width="190" height="44" rx="8" fill="#10b981"/>
+  <text x="450" y="393" text-anchor="middle" fill="white" font-size="13" font-weight="bold">votes</text>
+  <text x="450" y="409" text-anchor="middle" fill="#d1fae5" font-size="11">user_id · candidate_id · position_id</text>
+
+  <!-- audit_log -->
+  <rect x="355" y="435" width="190" height="44" rx="8" fill="#10b981"/>
+  <text x="450" y="453" text-anchor="middle" fill="white" font-size="13" font-weight="bold">audit_log</text>
+  <text x="450" y="469" text-anchor="middle" fill="#d1fae5" font-size="11">action · admin · ip · timestamp</text>
+
+  <!-- DB vertical connectors (FK chain) -->
+  <line x1="450" y1="144" x2="450" y2="194" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="450" y1="239" x2="450" y2="254" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="450" y1="299" x2="450" y2="314" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="450" y1="359" x2="450" y2="374" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="450" y1="419" x2="450" y2="434" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+
+  <!-- ── ADMIN column (right) ── -->
+  <text x="755" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#6d28d9">ADMIN</text>
+
+  <!-- Login -->
+  <rect x="660" y="100" width="190" height="44" rx="8" fill="#8b5cf6"/>
+  <text x="755" y="118" text-anchor="middle" fill="white" font-size="13" font-weight="bold">1. Login</text>
+  <text x="755" y="134" text-anchor="middle" fill="#ede9fe" font-size="11">admins table · bcrypt</text>
+
+  <!-- arrow down -->
+  <line x1="755" y1="144" x2="755" y2="164" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Manage Election -->
+  <rect x="660" y="165" width="190" height="44" rx="8" fill="#8b5cf6"/>
+  <text x="755" y="183" text-anchor="middle" fill="white" font-size="13" font-weight="bold">2. Manage Election</text>
+  <text x="755" y="199" text-anchor="middle" fill="#ede9fe" font-size="11">create · positions · candidates</text>
+
+  <!-- arrow down -->
+  <line x1="755" y1="209" x2="755" y2="229" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Approve Voters -->
+  <rect x="660" y="230" width="190" height="44" rx="8" fill="#8b5cf6"/>
+  <text x="755" y="248" text-anchor="middle" fill="white" font-size="13" font-weight="bold">3. Approve Voters</text>
+  <text x="755" y="264" text-anchor="middle" fill="#ede9fe" font-size="11">set is_approved = 1</text>
+
+  <!-- arrow down -->
+  <line x1="755" y1="274" x2="755" y2="294" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- View Results -->
+  <rect x="660" y="295" width="190" height="44" rx="8" fill="#8b5cf6"/>
+  <text x="755" y="313" text-anchor="middle" fill="white" font-size="13" font-weight="bold">4. View Results</text>
+  <text x="755" y="329" text-anchor="middle" fill="#ede9fe" font-size="11">tallies · turnout · charts</text>
+
+  <!-- arrow down -->
+  <line x1="755" y1="339" x2="755" y2="359" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Audit Log -->
+  <rect x="660" y="360" width="190" height="44" rx="8" fill="#8b5cf6"/>
+  <text x="755" y="378" text-anchor="middle" fill="white" font-size="13" font-weight="bold">5. Audit Log</text>
+  <text x="755" y="394" text-anchor="middle" fill="#ede9fe" font-size="11">every action recorded</text>
+
+
+  <!-- ══════════════════════════════════════
+       HORIZONTAL ARROWS (voter ↔ DB ↔ admin)
+  ══════════════════════════════════════ -->
+
+  <!-- Register → users (INSERT) -->
+  <line x1="241" y1="118" x2="354" y2="118" stroke="#10b981" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="290" y="112" text-anchor="middle" font-size="10" fill="#047857">INSERT</text>
+
+  <!-- Login → users (SELECT) -->
+  <line x1="241" y1="187" x2="354" y2="122" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
+  <text x="297" y="148" text-anchor="middle" font-size="10" fill="#047857">SELECT</text>
+
+  <!-- Vote → votes (INSERT) -->
+  <line x1="241" y1="252" x2="354" y2="393" stroke="#10b981" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="278" y="330" text-anchor="middle" font-size="10" fill="#047857">INSERT</text>
+
+  <!-- Vote reads elections/positions/candidates -->
+  <line x1="241" y1="245" x2="354" y2="217" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
+  <text x="290" y="226" text-anchor="middle" font-size="10" fill="#047857">READ</text>
+
+  <!-- Results → votes (SELECT) -->
+  <line x1="241" y1="317" x2="354" y2="393" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
+  <text x="260" y="370" text-anchor="middle" font-size="10" fill="#047857">SELECT</text>
+
+  <!-- Admin Login → admins (separate table, shown via arrow into users area) -->
+  <line x1="659" y1="118" x2="546" y2="118" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
+  <text x="600" y="112" text-anchor="middle" font-size="10" fill="#047857">SELECT</text>
+
+  <!-- Admin Manage Election → elections/positions/candidates -->
+  <line x1="659" y1="187" x2="546" y2="213" stroke="#10b981" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="600" y="196" text-anchor="middle" font-size="10" fill="#047857">CRUD</text>
+
+  <!-- Admin Approve → users -->
+  <line x1="659" y1="252" x2="546" y2="127" stroke="#10b981" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="590" y="182" text-anchor="middle" font-size="10" fill="#047857">UPDATE</text>
+
+  <!-- Admin Results → votes -->
+  <line x1="659" y1="317" x2="546" y2="393" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
+  <text x="600" y="362" text-anchor="middle" font-size="10" fill="#047857">SELECT</text>
+
+  <!-- Admin Audit → audit_log -->
+  <line x1="659" y1="378" x2="546" y2="453" stroke="#10b981" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="600" y="422" text-anchor="middle" font-size="10" fill="#047857">INSERT</text>
+
+
+  <!-- ══════════════════════════════════════
+       SMS NOTIFICATION BAND
+  ══════════════════════════════════════ -->
+  <rect x="20" y="520" width="860" height="60" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="50" y="544" font-size="13" font-weight="bold" fill="#b45309">📱 SMS (mNotify API)</text>
+  <text x="50" y="562" font-size="11" fill="#78350f">Register → confirmation SMS to voter</text>
+  <text x="310" y="562" font-size="11" fill="#78350f">Admin approves/rejects → SMS to voter</text>
+  <text x="590" y="562" font-size="11" fill="#78350f">Admin can broadcast SMS to all voters</text>
+
+  <!-- ══════════════════════════════════════
+       SECURITY BAND
+  ══════════════════════════════════════ -->
+  <rect x="20" y="596" width="860" height="60" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="50" y="620" font-size="13" font-weight="bold" fill="#b91c1c">🔒 Security</text>
+  <text x="50" y="638" font-size="11" fill="#7f1d1d">Passwords: bcrypt</text>
+  <text x="190" y="638" font-size="11" fill="#7f1d1d">Queries: prepared statements</text>
+  <text x="420" y="638" font-size="11" fill="#7f1d1d">One vote per position enforced at DB level</text>
+  <text x="700" y="638" font-size="11" fill="#7f1d1d">All admin actions audited</text>
+
+  <!-- footer -->
+  <text x="450" y="698" text-anchor="middle" font-size="10" fill="#94a3b8">GTvote System · Data Flow Diagram</text>
+
+</svg>

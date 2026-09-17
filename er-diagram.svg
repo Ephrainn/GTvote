@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 900" font-family="Segoe UI, Arial, sans-serif">
+
+  <!-- ── Background ── -->
+  <rect width="1160" height="900" fill="#f1f5f9" rx="16"/>
+
+  <!-- ── Title bar ── -->
+  <rect x="20" y="16" width="1120" height="44" rx="8" fill="#1e293b"/>
+  <text x="580" y="44" text-anchor="middle" fill="white" font-size="18" font-weight="bold">GTvote — Entity Relationship Diagram</text>
+
+  <!-- ════════════════════════════════════════════════════════
+       REUSABLE STYLES via defs
+  ════════════════════════════════════════════════════════ -->
+  <defs>
+    <!-- drop shadow for cards -->
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0000001a"/>
+    </filter>
+
+    <!-- arrow head -->
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L0,9 L9,4.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- ════════════════════════════════════════════════════════
+
+       LAYOUT  (column × row grid, all orthogonal lines)
+
+       Col A  x=40   — admins
+       Col B  x=310  — users
+       Col C  x=580  — votes  (bridge, centre)
+       Col D  x=850  — elections / positions / candidates (stacked)
+
+       Row 1  y=80   — admins, users, elections
+       Row 2  y=420  — votes
+       Row 3  y=580  — positions
+       Row 4  y=730  — candidates
+
+  ════════════════════════════════════════════════════════ -->
+
+  <!-- ─────────────────────────────────────────
+       MACRO: entity card helper
+       Each card: header rect + rows of fields
+  ───────────────────────────────────────── -->
+
+  <!-- ══ admins  (A1)  x=40, y=80 ══ -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="80" width="220" height="260" rx="8" fill="white" stroke="#8b5cf6" stroke-width="2"/>
+    <!-- header -->
+    <rect x="40" y="80" width="220" height="36" rx="8" fill="#8b5cf6"/>
+    <rect x="40" y="100" width="220" height="16" fill="#8b5cf6"/>
+    <text x="150" y="104" text-anchor="middle" fill="white" font-size="14" font-weight="bold">admins</text>
+    <!-- PK row -->
+    <rect x="40" y="116" width="220" height="24" fill="#f5f3ff"/>
+    <text x="56"  y="132" font-size="11" fill="#7c3aed" font-weight="bold">PK</text>
+    <text x="82"  y="132" font-size="11" fill="#111827">id</text>
+    <text x="254" y="132" text-anchor="end" font-size="10" fill="#6b7280">INT</text>
+    <!-- divider -->
+    <line x1="40" y1="140" x2="260" y2="140" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- fields -->
+    <text x="56"  y="158" font-size="11" fill="#374151">username</text>
+    <text x="254" y="158" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="40" y1="164" x2="260" y2="164" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="56"  y="182" font-size="11" fill="#374151">password</text>
+    <text x="254" y="182" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="40" y1="188" x2="260" y2="188" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="56"  y="206" font-size="11" fill="#374151">role</text>
+    <text x="254" y="206" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="40" y1="212" x2="260" y2="212" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="56"  y="230" font-size="11" fill="#374151">is_active</text>
+    <text x="254" y="230" text-anchor="end" font-size="10" fill="#6b7280">TINYINT</text>
+    <line x1="40" y1="236" x2="260" y2="236" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="56"  y="254" font-size="11" fill="#374151">phone</text>
+    <text x="254" y="254" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="40" y1="260" x2="260" y2="260" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="56"  y="278" font-size="11" fill="#374151">reset_token</text>
+    <text x="254" y="278" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="40" y1="284" x2="260" y2="284" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="56"  y="302" font-size="11" fill="#374151">created_at</text>
+    <text x="254" y="302" text-anchor="end" font-size="10" fill="#6b7280">TIMESTAMP</text>
+    <line x1="40" y1="308" x2="260" y2="308" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- note: username referenced in audit_log -->
+    <rect x="40" y="322" width="220" height="18" fill="#f5f3ff" rx="0"/>
+    <text x="150" y="334" text-anchor="middle" font-size="10" fill="#7c3aed" font-style="italic">username referenced in audit_log</text>
+  </g>
+
+  <!-- ══ users  (B1)  x=310, y=80 ══ -->
+  <g filter="url(#shadow)">
+    <rect x="310" y="80" width="220" height="332" rx="8" fill="white" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="310" y="80" width="220" height="36" rx="8" fill="#3b82f6"/>
+    <rect x="310" y="100" width="220" height="16" fill="#3b82f6"/>
+    <text x="420" y="104" text-anchor="middle" fill="white" font-size="14" font-weight="bold">users</text>
+    <rect x="310" y="116" width="220" height="24" fill="#eff6ff"/>
+    <text x="326" y="132" font-size="11" fill="#1d4ed8" font-weight="bold">PK</text>
+    <text x="352" y="132" font-size="11" fill="#111827">id</text>
+    <text x="524" y="132" text-anchor="end" font-size="10" fill="#6b7280">INT</text>
+    <line x1="310" y1="140" x2="530" y2="140" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="158" font-size="11" fill="#374151">username</text>
+    <text x="524" y="158" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR UNIQUE</text>
+    <line x1="310" y1="164" x2="530" y2="164" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="182" font-size="11" fill="#374151">password</text>
+    <text x="524" y="182" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="310" y1="188" x2="530" y2="188" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="206" font-size="11" fill="#374151">role</text>
+    <text x="524" y="206" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="310" y1="212" x2="530" y2="212" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="230" font-size="11" fill="#374151">faculty</text>
+    <text x="524" y="230" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="310" y1="236" x2="530" y2="236" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="254" font-size="11" fill="#374151">year</text>
+    <text x="524" y="254" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="310" y1="260" x2="530" y2="260" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="278" font-size="11" fill="#374151">phone</text>
+    <text x="524" y="278" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="310" y1="284" x2="530" y2="284" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="302" font-size="11" fill="#374151">is_approved</text>
+    <text x="524" y="302" text-anchor="end" font-size="10" fill="#6b7280">TINYINT</text>
+    <line x1="310" y1="308" x2="530" y2="308" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="326" font-size="11" fill="#374151">google_id</text>
+    <text x="524" y="326" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="310" y1="332" x2="530" y2="332" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="350" font-size="11" fill="#374151">reset_token</text>
+    <text x="524" y="350" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="310" y1="356" x2="530" y2="356" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="374" font-size="11" fill="#374151">created_at</text>
+    <text x="524" y="374" text-anchor="end" font-size="10" fill="#6b7280">TIMESTAMP</text>
+    <line x1="310" y1="380" x2="530" y2="380" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="326" y="398" font-size="11" fill="#374151">last_login</text>
+    <text x="524" y="398" text-anchor="end" font-size="10" fill="#6b7280">TIMESTAMP</text>
+    <line x1="310" y1="404" x2="530" y2="404" stroke="#e5e7eb" stroke-width="1"/>
+  </g>
+
+  <!-- ══ elections  (D1)  x=850, y=80 ══ -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="80" width="270" height="236" rx="8" fill="white" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="850" y="80" width="270" height="36" rx="8" fill="#f59e0b"/>
+    <rect x="850" y="100" width="270" height="16" fill="#f59e0b"/>
+    <text x="985" y="104" text-anchor="middle" fill="white" font-size="14" font-weight="bold">elections</text>
+    <rect x="850" y="116" width="270" height="24" fill="#fffbeb"/>
+    <text x="866" y="132" font-size="11" fill="#b45309" font-weight="bold">PK</text>
+    <text x="892" y="132" font-size="11" fill="#111827">id</text>
+    <text x="1114" y="132" text-anchor="end" font-size="10" fill="#6b7280">INT</text>
+    <line x1="850" y1="140" x2="1120" y2="140" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="158" font-size="11" fill="#374151">title</text>
+    <text x="1114" y="158" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="850" y1="164" x2="1120" y2="164" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="182" font-size="11" fill="#374151">description</text>
+    <text x="1114" y="182" text-anchor="end" font-size="10" fill="#6b7280">TEXT</text>
+    <line x1="850" y1="188" x2="1120" y2="188" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="206" font-size="11" fill="#374151">start_date</text>
+    <text x="1114" y="206" text-anchor="end" font-size="10" fill="#6b7280">DATETIME</text>
+    <line x1="850" y1="212" x2="1120" y2="212" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="230" font-size="11" fill="#374151">end_date</text>
+    <text x="1114" y="230" text-anchor="end" font-size="10" fill="#6b7280">DATETIME</text>
+    <line x1="850" y1="236" x2="1120" y2="236" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="254" font-size="11" fill="#374151">is_active</text>
+    <text x="1114" y="254" text-anchor="end" font-size="10" fill="#6b7280">TINYINT</text>
+    <line x1="850" y1="260" x2="1120" y2="260" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="278" font-size="11" fill="#374151">created_at</text>
+    <text x="1114" y="278" text-anchor="end" font-size="10" fill="#6b7280">TIMESTAMP</text>
+    <line x1="850" y1="284" x2="1120" y2="284" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- CASCADE note -->
+    <rect x="850" y="299" width="270" height="17" fill="#fef9c3"/>
+    <text x="985" y="311" text-anchor="middle" font-size="10" fill="#854d0e" font-style="italic">CASCADE DELETE → positions → candidates → votes</text>
+  </g>
+
+  <!-- ══ positions  (D2)  x=850, y=370 ══ -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="370" width="270" height="212" rx="8" fill="white" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="850" y="370" width="270" height="36" rx="8" fill="#f59e0b"/>
+    <rect x="850" y="390" width="270" height="16" fill="#f59e0b"/>
+    <text x="985" y="394" text-anchor="middle" fill="white" font-size="14" font-weight="bold">positions</text>
+    <rect x="850" y="406" width="270" height="24" fill="#fffbeb"/>
+    <text x="866" y="422" font-size="11" fill="#b45309" font-weight="bold">PK</text>
+    <text x="892" y="422" font-size="11" fill="#111827">id</text>
+    <text x="1114" y="422" text-anchor="end" font-size="10" fill="#6b7280">INT</text>
+    <line x1="850" y1="430" x2="1120" y2="430" stroke="#e5e7eb" stroke-width="1"/>
+    <rect x="850" y="430" width="270" height="24" fill="#fffbeb"/>
+    <text x="866" y="446" font-size="11" fill="#b45309" font-weight="bold">FK</text>
+    <text x="892" y="446" font-size="11" fill="#111827">election_id</text>
+    <text x="1114" y="446" text-anchor="end" font-size="10" fill="#6b7280">→ elections.id</text>
+    <line x1="850" y1="454" x2="1120" y2="454" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="472" font-size="11" fill="#374151">title</text>
+    <text x="1114" y="472" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="850" y1="478" x2="1120" y2="478" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="496" font-size="11" fill="#374151">display_order</text>
+    <text x="1114" y="496" text-anchor="end" font-size="10" fill="#6b7280">INT</text>
+    <line x1="850" y1="502" x2="1120" y2="502" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="520" font-size="11" fill="#374151">is_active</text>
+    <text x="1114" y="520" text-anchor="end" font-size="10" fill="#6b7280">TINYINT</text>
+    <line x1="850" y1="526" x2="1120" y2="526" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="544" font-size="11" fill="#374151">created_at</text>
+    <text x="1114" y="544" text-anchor="end" font-size="10" fill="#6b7280">TIMESTAMP</text>
+    <line x1="850" y1="550" x2="1120" y2="550" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="568" font-size="11" fill="#374151">description</text>
+    <text x="1114" y="568" text-anchor="end" font-size="10" fill="#6b7280">TEXT</text>
+    <line x1="850" y1="574" x2="1120" y2="574" stroke="#e5e7eb" stroke-width="1"/>
+  </g>
+
+  <!-- ══ candidates  (D3)  x=850, y=630 ══ -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="630" width="270" height="188" rx="8" fill="white" stroke="#ef4444" stroke-width="2"/>
+    <rect x="850" y="630" width="270" height="36" rx="8" fill="#ef4444"/>
+    <rect x="850" y="650" width="270" height="16" fill="#ef4444"/>
+    <text x="985" y="654" text-anchor="middle" fill="white" font-size="14" font-weight="bold">candidates</text>
+    <rect x="850" y="666" width="270" height="24" fill="#fef2f2"/>
+    <text x="866" y="682" font-size="11" fill="#b91c1c" font-weight="bold">PK</text>
+    <text x="892" y="682" font-size="11" fill="#111827">id</text>
+    <text x="1114" y="682" text-anchor="end" font-size="10" fill="#6b7280">INT</text>
+    <line x1="850" y1="690" x2="1120" y2="690" stroke="#e5e7eb" stroke-width="1"/>
+    <rect x="850" y="690" width="270" height="24" fill="#fef2f2"/>
+    <text x="866" y="706" font-size="11" fill="#b91c1c" font-weight="bold">FK</text>
+    <text x="892" y="706" font-size="11" fill="#111827">position_id</text>
+    <text x="1114" y="706" text-anchor="end" font-size="10" fill="#6b7280">→ positions.id</text>
+    <line x1="850" y1="714" x2="1120" y2="714" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="732" font-size="11" fill="#374151">name</text>
+    <text x="1114" y="732" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR</text>
+    <line x1="850" y1="738" x2="1120" y2="738" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="756" font-size="11" fill="#374151">description</text>
+    <text x="1114" y="756" text-anchor="end" font-size="10" fill="#6b7280">TEXT</text>
+    <line x1="850" y1="762" x2="1120" y2="762" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="780" font-size="11" fill="#374151">image</text>
+    <text x="1114" y="780" text-anchor="end" font-size="10" fill="#6b7280">VARCHAR (uploads/)</text>
+    <line x1="850" y1="786" x2="1120" y2="786" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="866" y="804" font-size="11" fill="#374151">created_at</text>
+    <text x="1114" y="804" text-anchor="end" font-size="10" fill="#6b7280">TIMESTAMP</text>
+    <line x1="850" y1="810" x2="1120" y2="810" stroke="#e5e7eb" stroke-width="1"/>
+  </g>
+
+  <!-- ══ votes  (C, centre bridge)  x=580, y=420 ══ -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="420" width="240" height="280" rx="8" fill="white" stroke="#10b981" stroke-width="2.5"/>
+    <rect x="580" y="420" width="240" height="36" rx="8" fill="#10b981"/>
+    <rect x="580" y="440" width="240" height="16" fill="#10b981"/>
+    <text x="700" y="444" text-anchor="middle" fill="white" font-size="14" font-weight="bold">votes</text>
+    <!-- PK -->
+    <rect x="580" y="456" width="240" height="24" fill="#f0fdf4"/>
+    <text x="596" y="472" font-size="11" fill="#047857" font-weight="bold">PK</text>
+    <text x="622" y="472" font-size="11" fill="#111827">id</text>
+    <text x="814" y="472" text-anchor="end" font-size="10" fill="#6b7280">INT</text>
+    <line x1="580" y1="480" x2="820" y2="480" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- FK user_id -->
+    <rect x="580" y="480" width="240" height="24" fill="#f0fdf4"/>
+    <text x="596" y="496" font-size="11" fill="#047857" font-weight="bold">FK</text>
+    <text x="622" y="496" font-size="11" fill="#111827">user_id</text>
+    <text x="814" y="496" text-anchor="end" font-size="10" fill="#6b7280">→ users.id</text>
+    <line x1="580" y1="504" x2="820" y2="504" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- FK candidate_id -->
+    <rect x="580" y="504" width="240" height="24" fill="#f0fdf4"/>
+    <text x="596" y="520" font-size="11" fill="#047857" font-weight="bold">FK</text>
+    <text x="622" y="520" font-size="11" fill="#111827">candidate_id</text>
+    <text x="814" y="520" text-anchor="end" font-size="10" fill="#6b7280">→ candidates.id</text>
+    <line x1="580" y1="528" x2="820" y2="528" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- FK position_id -->
+    <rect x="580" y="528" width="240" height="24" fill="#f0fdf4"/>
+    <text x="596" y="544" font-size="11" fill="#047857" font-weight="bold">FK</text>
+    <text x="622" y="544" font-size="11" fill="#111827">position_id</text>
+    <text x="814" y="544" text-anchor="end" font-size="10" fill="#6b7280">→ positions.id</text>
+    <line x1="580" y1="552" x2="820" y2="552" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- created_at -->
+    <text x="596" y="570" font-size="11" fill="#374151">created_at</text>
+    <text x="814" y="570" text-anchor="end" font-size="10" fill="#6b7280">TIMESTAMP</text>
+    <line x1="580" y1="576" x2="820" y2="576" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- UNIQUE constraint badge -->
+    <rect x="580" y="590" width="240" height="40" rx="0" fill="#d1fae5"/>
+    <text x="700" y="606" text-anchor="middle" font-size="11" fill="#065f46" font-weight="bold">⚿  UNIQUE (user_id, position_id)</text>
+    <text x="700" y="622" text-anchor="middle" font-size="10" fill="#065f46">one vote per user per position</text>
+    <line x1="580" y1="630" x2="820" y2="630" stroke="#e5e7eb" stroke-width="1"/>
+    <!-- Bridge note -->
+    <rect x="580" y="660" width="240" height="40" rx="0" fill="#ecfdf5"/>
+    <text x="700" y="676" text-anchor="middle" font-size="10" fill="#047857" font-style="italic">Bridge / junction table</text>
+    <text x="700" y="692" text-anchor="middle" font-size="10" fill="#047857" font-style="italic">links users ↔ candidates ↔ positions</text>
+  </g>
+
+  <!-- ════════════════════════════════════════════════════════
+       RELATIONSHIP LINES  — orthogonal, clean
+
+       Convention:
+         |  = "one" side  (double bar)
+         >< = "many" side (crow's foot)
+  ════════════════════════════════════════════════════════ -->
+
+  <!-- ── 1. elections (1) ──────── positions (N)
+            Right edge of elections: x=1120, y=198
+            Top of positions: x=985, y=370
+            Route: down right side then left
+  ── -->
+  <polyline points="985,316  985,369" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <!-- one-bar at elections bottom -->
+  <line x1="972" y1="318" x2="998" y2="318" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="972" y1="322" x2="998" y2="322" stroke="#94a3b8" stroke-width="2"/>
+  <!-- crow fork at positions top -->
+  <line x1="972" y1="370" x2="985" y2="358" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="998" y1="370" x2="985" y2="358" stroke="#94a3b8" stroke-width="2"/>
+  <!-- labels -->
+  <text x="1000" y="330" font-size="12" font-weight="bold" fill="#475569">1</text>
+  <text x="1000" y="362" font-size="12" font-weight="bold" fill="#475569">N</text>
+
+  <!-- ── 2. positions (1) ──────── candidates (N)
+            Bottom of positions: x=985, y=582
+            Top of candidates:   x=985, y=630
+  ── -->
+  <polyline points="985,582  985,629" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <!-- one-bar -->
+  <line x1="972" y1="584" x2="998" y2="584" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="972" y1="588" x2="998" y2="588" stroke="#94a3b8" stroke-width="2"/>
+  <!-- crow fork -->
+  <line x1="972" y1="630" x2="985" y2="618" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="998" y1="630" x2="985" y2="618" stroke="#94a3b8" stroke-width="2"/>
+  <!-- labels -->
+  <text x="1000" y="594" font-size="12" font-weight="bold" fill="#475569">1</text>
+  <text x="1000" y="624" font-size="12" font-weight="bold" fill="#475569">N</text>
+
+  <!-- ── 3. users (1) ──────────── votes (N)
+            Bottom of users:  x=420, y=412
+            Left of votes:    x=580, y=492  (user_id row mid)
+            Route: down from users then right
+  ── -->
+  <polyline points="420,412  420,492  579,492" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <!-- one-bar at users bottom -->
+  <line x1="407" y1="414" x2="433" y2="414" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="407" y1="418" x2="433" y2="418" stroke="#94a3b8" stroke-width="2"/>
+  <!-- crow fork at votes left -->
+  <line x1="580" y1="484" x2="568" y2="492" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="580" y1="500" x2="568" y2="492" stroke="#94a3b8" stroke-width="2"/>
+  <!-- labels -->
+  <text x="436" y="421" font-size="12" font-weight="bold" fill="#475569">1</text>
+  <text x="550" y="484" font-size="12" font-weight="bold" fill="#475569">N</text>
+
+  <!-- ── 4. candidates (1) ──────── votes (N)
+            Left of candidates: x=850, y=697 (position_id row mid)
+            Right of votes:     x=820, y=516 (candidate_id row mid)
+            Route: go left from candidates, up, then meet votes right edge
+  ── -->
+  <polyline points="850,697  830,697  830,516  821,516" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <!-- one-bar at candidates left -->
+  <line x1="852" y1="690" x2="852" y2="704" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="856" y1="690" x2="856" y2="704" stroke="#94a3b8" stroke-width="2"/>
+  <!-- crow fork at votes right -->
+  <line x1="820" y1="508" x2="832" y2="516" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="820" y1="524" x2="832" y2="516" stroke="#94a3b8" stroke-width="2"/>
+  <!-- labels -->
+  <text x="836" y="688" font-size="12" font-weight="bold" fill="#475569">1</text>
+  <text x="822" y="508" font-size="12" font-weight="bold" fill="#475569">N</text>
+
+  <!-- ── 5. positions (1) ──────────── votes (N)
+            Left of positions: x=850, y=488 (display_order row)
+            Right of votes:    x=820, y=540 (position_id row)
+            Route: short horizontal jump via waypoint
+  ── -->
+  <polyline points="850,488  838,488  838,540  821,540" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- one-bar -->
+  <line x1="852" y1="482" x2="852" y2="494" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="856" y1="482" x2="856" y2="494" stroke="#94a3b8" stroke-width="2"/>
+  <!-- crow fork -->
+  <line x1="820" y1="534" x2="832" y2="540" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="820" y1="546" x2="832" y2="540" stroke="#94a3b8" stroke-width="2"/>
+  <!-- label -->
+  <text x="826" y="479" font-size="12" font-weight="bold" fill="#475569">1</text>
+  <text x="822" y="535" font-size="12" font-weight="bold" fill="#475569">N</text>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       LEGEND
+  ════════════════════════════════════════════════════════ -->
+  <rect x="40" y="790" width="520" height="80" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="300" y="810" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Legend</text>
+
+  <!-- colour swatches -->
+  <rect x="58"  y="820" width="12" height="12" rx="2" fill="#8b5cf6"/>
+  <text x="76"  y="831" font-size="11" fill="#374151">admins</text>
+  <rect x="148" y="820" width="12" height="12" rx="2" fill="#3b82f6"/>
+  <text x="166" y="831" font-size="11" fill="#374151">users</text>
+  <rect x="218" y="820" width="12" height="12" rx="2" fill="#f59e0b"/>
+  <text x="236" y="831" font-size="11" fill="#374151">elections / positions</text>
+  <rect x="368" y="820" width="12" height="12" rx="2" fill="#ef4444"/>
+  <text x="386" y="831" font-size="11" fill="#374151">candidates</text>
+  <rect x="462" y="820" width="12" height="12" rx="2" fill="#10b981"/>
+  <text x="480" y="831" font-size="11" fill="#374151">votes (bridge)</text>
+
+  <!-- one-to-many symbol example -->
+  <line x1="58"  y1="858" x2="100" y2="858" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="60"  y1="852" x2="60"  y2="864" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="64"  y1="852" x2="64"  y2="864" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="88"  y1="851" x2="100" y2="858" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="88"  y1="865" x2="100" y2="858" stroke="#94a3b8" stroke-width="2"/>
+  <text x="106" y="862" font-size="11" fill="#374151">One-to-Many (||——&lt;)</text>
+
+  <line x1="260" y1="858" x2="302" y2="858" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="308" y="862" font-size="11" fill="#374151">positions → votes (dashed)</text>
+
+  <!-- PK / FK key -->
+  <text x="58"  y="878" font-size="11" fill="#b45309" font-weight="bold">PK</text>
+  <text x="72"  y="878" font-size="11" fill="#374151">= Primary Key</text>
+  <text x="175" y="878" font-size="11" fill="#047857" font-weight="bold">FK</text>
+  <text x="189" y="878" font-size="11" fill="#374151">= Foreign Key</text>
+
+  <!-- footer -->
+  <text x="580" y="888" text-anchor="middle" font-size="10" fill="#94a3b8">GTvote System · ER Diagram</text>
+
+</svg>
